@@ -1,0 +1,12 @@
+services:
+  sentinelgate:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SENTINELGATE_SECRET=change-me-in-production
+      - SENTINELGATE_RATE_LIMIT=30
+      - SENTINELGATE_WINDOW_SEC=60
+      - SENTINELGATE_DB_PATH=/app/data/sentinelgate.db
+    volumes:
+      - ./data:/app/data
